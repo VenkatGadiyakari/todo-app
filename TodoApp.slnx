@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Todo.AuthService.Tests/Todo.AuthService.Tests.csproj" />
+  <Project Path="Todo.AuthService/Todo.AuthService.csproj" />
+  <Project Path="Todo.Contracts/Todo.Contracts.csproj" />
+  <Project Path="Todo.NotificationService.Tests/Todo.NotificationService.Tests.csproj" />
+  <Project Path="Todo.NotificationService/Todo.NotificationService.csproj" />
+  <Project Path="Todo.TaskService.Tests/Todo.TaskService.Tests.csproj" />
+  <Project Path="Todo.TaskService/Todo.TaskService.csproj" />
+</Solution>

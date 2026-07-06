@@ -1,0 +1,6 @@
+@Todo.NotificationService_HostAddress = http://localhost:5072
+
+GET {{Todo.NotificationService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

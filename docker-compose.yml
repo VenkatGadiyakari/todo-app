@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Our Single MySQL Database Instance
+  mysql-db:
+    image: mysql:8.0
+    container_name: todo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: YourSecureRootPassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - todo-network
+
+  # NEW: Our RabbitMQ Message Broker
+  message-broker:
+    image: rabbitmq:3-management
+    container_name: todo-rabbitmq
+    ports:
+      - "5672:5672"   # Standard RabbitMQ communication port
+      - "15672:15672" # Web Management Dashboard port
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
